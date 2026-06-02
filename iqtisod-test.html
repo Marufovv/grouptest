@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Iqtisodiyot Test — 25-89 & 25-90</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --emerald:#34d399;--teal:#2dd4bf;--cyan:#22d3ee;
+      --rose:#fb7185;--amber:#fbbf24;
+      --slate-900:#0f172a;--slate-800:#1e293b;--slate-700:#334155;
+      --slate-600:#475569;--slate-400:#94a3b8;--slate-300:#cbd5e1;--slate-100:#f1f5f9;
+    }
+    html,body{min-height:100vh;background:var(--slate-900);color:var(--slate-100);font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif}
+    body{
+      background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.04) 1px,transparent 0);
+      background-size:22px 22px;
+    }
+    .font-display{font-family:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif}
+
+    /* Animations */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+    @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+    .anim-fadeup{animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both}
+    .anim-pop{animation:pop .35s ease both}
+    .anim-shake{animation:shake .4s ease both}
+
+    /* Layout */
+    .wrapper{min-height:100vh;background:linear-gradient(to bottom,var(--slate-900),var(--slate-900),#020617)}
+    .container{max-width:42rem;margin:0 auto;padding:2rem 1rem}
+    @media(min-width:640px){.container{padding:3rem 1.5rem}}
+
+    /* Header */
+    header{display:flex;align-items:center;gap:.75rem;margin-bottom:2rem}
+    .logo{display:grid;place-items:center;height:2.75rem;width:2.75rem;border-radius:1rem;background:linear-gradient(135deg,var(--emerald),var(--teal));color:var(--slate-900);font-family:'Bricolage Grotesque',sans-serif;font-weight:900;font-size:1.25rem;box-shadow:0 10px 25px -5px rgba(52,211,153,.2)}
+    .header-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:900;color:#fff;font-size:1.1rem;line-height:1}
+    .header-sub{font-size:.75rem;color:var(--slate-400);margin-top:.25rem}
+
+    /* Card */
+    .card{border-radius:1.5rem;border:1px solid rgba(51,65,85,.6);background:rgba(30,41,59,.4);backdrop-filter:blur(8px);padding:1.5rem;box-shadow:0 25px 50px -12px rgba(0,0,0,.3)}
+    @media(min-width:640px){.card{padding:2rem}}
+
+    /* Progress */
+    .progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+    .progress-label{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(52,211,153,.8)}
+    .progress-pct{font-size:.7rem;font-weight:700;color:var(--slate-400)}
+    .progress-bar{height:.625rem;width:100%;border-radius:9999px;background:rgba(51,65,85,.6);overflow:hidden}
+    .progress-fill{height:100%;border-radius:9999px;background:linear-gradient(to right,var(--emerald),var(--teal),var(--cyan));transition:width .5s ease-out}
+
+    /* Question */
+    .question{margin:1.75rem 0 1.5rem;font-family:'Bricolage Grotesque',sans-serif;font-weight:900;color:#fff;font-size:1.4rem;line-height:1.3}
+    @media(min-width:640px){.question{font-size:1.75rem}}
+
+    /* Options */
+    .options{display:grid;gap:.75rem}
+    .option-btn{
+      position:relative;width:100%;text-align:left;border-radius:1rem;border:1px solid var(--slate-700);
+      padding:.875rem 1.25rem;display:flex;align-items:center;gap:1rem;
+      transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;line-height:1.4;
+      background:rgba(30,41,59,.6);color:var(--slate-100);cursor:pointer;
+    }
+    .option-btn:hover:not(:disabled){
+      border-color:rgba(52,211,153,.7);background:rgba(30,41,59,1);
+      transform:translateY(-2px);box-shadow:0 10px 25px -5px rgba(52,211,153,.05);
+    }
+    .option-btn:disabled{cursor:default}
+    .option-btn.correct{background:rgba(52,211,153,.15);border-color:var(--emerald);color:#ecfdf5}
+    .option-btn.correct{animation:pop .35s ease both}
+    .option-btn.wrong{background:rgba(251,113,133,.15);border-color:var(--rose);color:#fff1f2}
+    .option-btn.wrong{animation:shake .4s ease both}
+    .option-btn.reveal{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.8);color:#ecfdf5}
+    .option-btn.muted{background:rgba(30,41,59,.3);border-color:rgba(51,65,85,.6);color:var(--slate-400);opacity:.7}
+
+    /* Badge */
+    .badge{
+      flex-shrink:0;display:grid;place-items:center;height:2rem;width:2rem;border-radius:.75rem;
+      background:var(--slate-700);color:var(--slate-300);font-family:'Bricolage Grotesque',sans-serif;
+      font-weight:700;font-size:.8rem;transition:background .2s,color .2s;
+    }
+    .option-btn:hover:not(:disabled) .badge{background:var(--emerald);color:var(--slate-900)}
+    .option-btn.correct .badge,.option-btn.reveal .badge{background:var(--emerald);color:var(--slate-900)}
+    .option-btn.wrong .badge{background:var(--rose);color:var(--slate-900)}
+    .option-btn.muted .badge{background:var(--slate-700);color:var(--slate-500)}
+    .badge-text{flex:1}
+
+    /* Icon */
+    .icon-wrap{flex-shrink:0;display:grid;place-items:center;height:1.75rem;width:1.75rem;border-radius:9999px}
+    .icon-correct{background:var(--emerald);color:var(--slate-900);animation:pop .35s ease both}
+    .icon-wrong{background:var(--rose);color:var(--slate-900)}
+
+    /* Feedback + Next */
+    .feedback-row{margin-top:1.5rem;display:flex;flex-direction:column;gap:1rem}
+    @media(min-width:640px){.feedback-row{flex-direction:row;align-items:center;justify-content:space-between}}
+    .feedback-banner{
+      display:flex;align-items:center;gap:.75rem;border-radius:1rem;padding:.875rem 1.25rem;
+      font-weight:600;font-size:.9rem;animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both;
+    }
+    .feedback-banner.ok{background:rgba(52,211,153,.15);color:rgb(167,243,208);border:1px solid rgba(52,211,153,.4)}
+    .feedback-banner.err{background:rgba(251,113,133,.15);color:rgb(253,164,175);border:1px solid rgba(251,113,133,.4)}
+    .next-btn{
+      font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:var(--slate-900);
+      background:linear-gradient(to right,var(--emerald),var(--teal));
+      border:none;border-radius:1rem;padding:.875rem 1.75rem;cursor:pointer;white-space:nowrap;
+      display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-size:.95rem;
+      transition:all .2s;animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both;
+    }
+    .next-btn:hover{background:linear-gradient(to right,#6ee7b7,#5eead4);transform:translateY(-2px);box-shadow:0 10px 25px -5px rgba(52,211,153,.2)}
+    .next-btn:active{transform:translateY(0)}
+
+    /* Result */
+    .result{width:100%;text-align:center;animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both}
+    .result-label{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(52,211,153,.8);margin-bottom:.5rem}
+    .result-verdict{font-family:'Bricolage Grotesque',sans-serif;font-weight:900;color:#fff;font-size:2rem;margin-bottom:2rem}
+    @media(min-width:640px){.result-verdict{font-size:2.5rem}}
+    .donut-wrap{position:relative;margin:0 auto 2.25rem;width:180px;height:180px}
+    .donut-wrap svg{transform:rotate(-90deg)}
+    .donut-center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+    .donut-pct{font-family:'Bricolage Grotesque',sans-serif;font-weight:900;color:#fff;font-size:2.5rem}
+    .donut-sub{font-size:.7rem;color:var(--slate-400);margin-top:.25rem}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:2.25rem;max-width:24rem;margin-left:auto;margin-right:auto}
+    .stat-card{border-radius:1rem;border:1px solid;padding:.75rem .5rem 1.25rem}
+    .stat-card.emerald{border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.1);color:rgb(110,231,183)}
+    .stat-card.rose{border-color:rgba(251,113,133,.3);background:rgba(251,113,133,.1);color:rgb(253,164,175)}
+    .stat-card.slate{border-color:rgba(71,85,105,.4);background:rgba(51,65,85,.2);color:var(--slate-300)}
+    .stat-val{font-family:'Bricolage Grotesque',sans-serif;font-weight:900;font-size:2rem;color:#fff}
+    .stat-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;margin-top:.25rem}
+    .restart-btn{
+      font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:var(--slate-900);
+      background:linear-gradient(to right,var(--emerald),var(--teal));
+      border:none;border-radius:1rem;padding:1rem 2rem;cursor:pointer;
+      display:inline-flex;align-items:center;gap:.5rem;font-size:1rem;
+      transition:all .2s;
+    }
+    .restart-btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px -5px rgba(52,211,153,.2)}
+    .restart-btn:active{transform:translateY(0)}
+
+    /* Footer */
+    footer{margin-top:1.5rem;text-align:center;font-size:.7rem;color:rgba(71,85,105,.8)}
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="container">
+    <header>
+      <div class="logo font-display">Q</div>
+      <div>
+        <div class="header-title font-display">Iqtisodiyot Test</div>
+        <div class="header-sub">25-89 &amp; 25-90 guruhlar · Z.Dadahonova</div>
+      </div>
+    </header>
+
+    <main class="card" id="app"></main>
+
+    <footer id="footer"></footer>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  { question: "What is economics?", options: ["the study of animals", "the study of history", "the study of how people use resources", "the study of geography"], correctAnswer: "the study of how people use resources" },
+  { question: "What is scarcity?", options: ["having too many products", "not enough resources for everyone’s wants", "when prices go down", "when people save money"], correctAnswer: "not enough resources for everyone’s wants" },
+  { question: "What is opportunity cost?", options: ["the money you earn", "the choice you make first", "what you give up when you choose something", "the cost of production"], correctAnswer: "what you give up when you choose something" },
+  { question: "What is supply?", options: ["how much producers are willing to sell", "how much consumers want to buy", "the total money in banks", "the number of workers"], correctAnswer: "how much producers are willing to sell" },
+  { question: "What is demand?", options: ["how much producers are willing to sell", "how much consumers want to buy", "the total government spending", "the number of firms in a market"], correctAnswer: "how much consumers want to buy" },
+  { question: "What is equilibrium price?", options: ["supply is bigger than demand", "demand is bigger than supply", "supply equals demand", "prices always go down"], correctAnswer: "supply equals demand" },
+  { question: "What is elasticity?", options: ["how demand changes when price changes", "how supply changes when workers change", "how money changes in banks", "how firms change their products"], correctAnswer: "how demand changes when price changes" },
+  { question: "What is a price ceiling?", options: ["the highest price allowed by law", "the lowest price allowed by law", "the average price in a market", "the price set by producers"], correctAnswer: "the highest price allowed by law" },
+  { question: "What is a price floor?", options: ["the highest price allowed by law", "the lowest price allowed by law", "the average price in a market", "the price set by consumers"], correctAnswer: "the lowest price allowed by law" },
+  { question: "What are substitute goods?", options: ["products used together", "products that can replace each other", "products made by the same firm", "products sold at the same price"], correctAnswer: "products that can replace each other" },
+  { question: "What are complementary goods?", options: ["products that can replace each other", "products used together", "products made by the same firm", "products sold at the same price"], correctAnswer: "products used together" },
+  { question: "What is a market structure?", options: ["how many sellers and buyers are in a market", "the way firms build factories", "the way banks lend money", "the way governments spend money"], correctAnswer: "how many sellers and buyers are in a market" },
+  { question: "What is perfect competition?", options: ["one seller controls the market", "many sellers, same product, no control over price", "a few sellers dominate the market", "many sellers with different products"], correctAnswer: "many sellers, same product, no control over price" },
+  { question: "What does GDP measure?", options: ["total money in banks", "total value of goods and services in a country", "total exports only", "total number of workers"], correctAnswer: "total value of goods and services in a country" },
+  { question: "What does GNP measure?", options: ["goods made inside the country only", "total value made by a country’s people, even abroad", "imports only", "government spending"], correctAnswer: "total value made by a country’s people, even abroad" },
+  { question: "What is inflation?", options: ["prices go down", "prices stay the same", "prices go up", "people lose jobs"], correctAnswer: "prices go up" },
+  { question: "What is deflation?", options: ["prices go up", "prices go down", "prices stay the same", "wages increase"], correctAnswer: "prices go down" },
+  { question: "What is stagflation?", options: ["low inflation and low unemployment", "high inflation and high unemployment together", "high growth and low inflation", "high wages and low prices"], correctAnswer: "high inflation and high unemployment together" },
+  { question: "What is the unemployment rate?", options: ["the number of firms in a market", "the percentage of people without jobs", "the number of workers in factories", "the number of banks in a country"], correctAnswer: "the percentage of people without jobs" },
+  { question: "What is fiscal policy?", options: ["central bank control of money", "government use of taxes and spending", "firms setting prices", "consumers buying goods"], correctAnswer: "government use of taxes and spending" },
+  { question: "What is monetary policy?", options: ["government spending on schools", "central bank control of money and interest rates", "firms setting wages", "consumers saving money"], correctAnswer: "central bank control of money and interest rates" },
+  { question: "What is a budget deficit?", options: ["when income is more than spending", "when spending is more than income", "when imports are more than exports", "when exports are more than imports"], correctAnswer: "when spending is more than income" },
+  { question: "What is a budget surplus?", options: ["when spending is more than income", "when income is more than spending", "when imports are more than exports", "when exports are more than imports
+
+#choosing one thing means losing another", "getting everything you want", "saving money in a bank", "producing more goods"], correctAnswer: "when income is more than spending" },
+  { question: "What is utility?", options: ["the cost of production", "the happiness or benefit from using a product", "the number of workers", "the amount of money earned"], correctAnswer: "the happiness or benefit from using a product" },
+  { question: "What is marginal utility?", options: ["the total benefit from all goods", "the extra benefit from one more unit", "the cost of production", "the total income of a firm"], correctAnswer: "the extra benefit from one more unit" },
+  { question: "What is the production possibilities frontier?", options: ["a list of goods in a shop", "a graph showing choices between two goods", "a plan for government spending", "a way to measure inflation"], correctAnswer: "a graph showing choices between two goods" },
+  { question: "What is comparative advantage?", options: ["producing more with the same resources", "producing something at lower cost than others", "selling goods at higher prices", "having more workers than other countries"], correctAnswer: "producing something at lower cost than others" },
+  { question: "What is absolute advantage?", options: ["producing less with fewer resources", "producing more with the same resources", "producing at lower cost", "producing with higher prices"], correctAnswer: "producing more with the same resources" },
+  { question: "What is specialization?", options: ["doing many jobs at once", "focusing on one job or product to be more efficient", "working fewer hours", "producing fewer goods"], correctAnswer: "focusing on one job or product to be more efficient" },
+  { question: "What is national debt?", options: ["money owed by firms", "total money a government owes", "money owed by consumers", "money owed by banks"], correctAnswer: "total money a government owes" },
+  { question: "What is aggregate demand?", options: ["total supply in the economy", "total demand in the economy", "total government spending", "total exports"], correctAnswer: "total demand in the economy" },
+  { question: "What is aggregate supply?", options: ["total demand in the economy", "total supply in the economy", "total imports", "total government spending"], correctAnswer: "total supply in the economy" },
+  { question: "What is the business cycle?", options: ["the way firms produce goods", "ups and downs in economic activity", "the way banks lend money", "the way governments spend money"], correctAnswer: "ups and downs in economic activity" },
+  { question: "What is a recession?", options: ["a period of rising economic activity", "a period of falling economic activity", "a period of stable prices", "a period of high employment"], correctAnswer: "a period of falling economic activity" },
+  { question: "What is a depression?", options: ["a short recession", "a very long and deep recession", "a period of high inflation", "a period of high wages"], correctAnswer: "a very long and deep recession" },
+  { question: "What is economic growth?", options: ["decrease in production and income", "increase in production and income", "increase in unemployment", "decrease in exports"], correctAnswer: "increase in production and income" },
+  { question: "What is productivity?", options: ["how much money firms earn", "how much output is made per worker", "how much workers are paid", "how many firms exist"], correctAnswer: "how much output is made per worker" },
+  { question: "What is the money supply?", options: ["total goods in the economy", "total money in the economy", "total exports", "total imports"], correctAnswer: "total money in the economy" },
+  { question: "What is the central bank?", options: ["a local savings bank", "a private company bank", "the main bank that controls money", "a bank owned by firms"], correctAnswer: "the main bank that controls money" },
+  { question: "What is an interest rate?", options: ["the number of banks in a country", "the total exports of a country", "the cost of borrowing money", "the wages of workers"], correctAnswer: "the cost of borrowing money" },
+  { question: "What is inflation targeting?", options: ["government spending on schools", "central bank goal to keep inflation stable", "firms setting prices", "consumers saving money"], correctAnswer: "central bank goal to keep inflation stable" },
+  { question: "What is an exchange rate?", options: ["the total national debt", "the cost of imports", "the value of one currency compared to another", "the number of banks in a country"], correctAnswer: "the value of one currency compared to another" },
+  { question: "What are foreign reserves?", options: ["money kept by firms", "money a country keeps in foreign currency", "money saved by consumers", "money lent by banks"], correctAnswer: "money a country keeps in foreign currency" },
+  { question: "What is the balance of payments?", options: ["record of government spending", "record of wages of workers", "record of trade and money flows with other countries", "record of firms’ profits"], correctAnswer: "record of trade and money flows with other countries" },
+  { question: "What is the current account?", options: ["part of balance of payments for investments", "part of balance of payments for goods and services", "part of balance of payments for wages", "part of balance of payments for taxes"], correctAnswer: "part of balance of payments for goods and services" },
+  { question: "What is the capital account?", options: ["part of balance of payments for goods and services", "part of balance of payments for investments", "part of balance of payments for wages", "part of balance of payments for taxes"], correctAnswer: "part of balance of payments for investments" },
+  { question: "What is a trade deficit?", options: ["exports are more than imports", "imports are more than exports", "government spending is more than income", "income is more than spending"], correctAnswer: "imports are more than exports" },
+  { question: "What is a trade surplus?", options: ["imports are more than exports", "exports are more than imports", "government spending is more than income", "income is more than spending"], correctAnswer: "exports are more than imports" },
+  { question: "What is a firm?", options: ["a government office", "a business that sells goods or services", "a type of bank", "a group of workers"], correctAnswer: "a business that sells goods or services" },
+  { question: "What is entrepreneurship?", options: ["working in a factory", "starting and running a business", "saving money in a bank", "producing goods in farms"], correctAnswer: "starting and running a business" },
+  { question: "What are costs?", options: ["money earned from sales", "money spent to make products", "money saved by consumers", "money lent by banks"], correctAnswer: "money spent to make products" },
+  { question: "What is revenue?", options: ["money spent to make products", "money earned from sales", "money saved by consumers", "money lent by banks"], correctAnswer: "money earned from sales" },
+  { question: "What is profit?", options: ["costs minus revenue", "revenue minus costs", "revenue plus costs", "revenue without sales"], correctAnswer: "revenue minus costs" },
+  { question: "What is the break-even point?", options: ["when costs are higher than revenue", "when revenue is higher than costs", "when revenue equals costs", "when firms make losses"], correctAnswer: "when revenue equals costs" },
+  { question: "What are economies of scale?", options: ["higher costs when producing too much", "lower costs when producing more", "higher wages for workers", "lower wages for workers"], correctAnswer: "lower costs when producing more" },
+  { question: "What are diseconomies of scale?", options: ["lower costs when producing more", "higher costs when producing too much", "lower wages for workers", "higher wages for workers"], correctAnswer: "higher costs when producing too much" },
+  { question: "What is market failure?", options: ["when markets work well", "when markets do not work well", "when firms make profit", "when consumers buy goods"], correctAnswer: "when markets do not work well" },
+  { question: "What are externalities?", options: ["profits of firms", "wages of workers", "side effects of production or consumption", "taxes paid by consumers"], correctAnswer: "side effects of production or consumption" },
+  { question: "What are public goods?", options: ["goods only for buyers", "goods everyone can use, like streetlights", "goods sold in shops", "goods made by private firms"], correctAnswer: "goods everyone can use, like streetlights" },
+  { question: "What are private goods?", options: ["goods everyone can use", "goods only for the buyer", "goods made by the government", "goods made by firms for free"], correctAnswer: "goods only for the buyer" },
+  { question: "What is the free rider problem?", options: ["people pay for goods they don’t use", "people use a good without paying for it", "firms sell goods at low prices", "governments give subsidies"], correctAnswer: "people use a good without paying for it" },
+  { question: "What is globalization?", options: ["prices going up", "people losing jobs", "countries becoming more connected", "firms making profit"], correctAnswer: "countries becoming more connected" },
+  { question: "What is the World Trade Organization (WTO)?", options: ["a group of banks", "a group of firms", "an organization that helps countries trade fairly", "a government office"], correctAnswer: "an organization that helps countries trade fairly" },
+  { question: "What is a tariff?", options: ["a limit on exports", "a tax on imports", "a government subsidy", "a free trade agreement"], correctAnswer: "a tax on imports" },
+  { question: "What is a quota?", options: ["a tax on imports", "a limit on imports", "a government subsidy", "a free trade agreement"], correctAnswer: "a limit on imports" },
+  { question: "What is a subsidy?", options: ["a tax on imports", "government money to help producers", "money saved by consumers", "money lent by banks"], correctAnswer: "government money to help producers" },
+  { question: "What is protectionism?", options: ["free trade between countries", "protecting local industries from foreign competition", "lowering tariffs", "increasing globalization"], correctAnswer: "protecting local industries from foreign competition" },
+  { question: "What is free trade?", options: ["trade with high tariffs", "trade without tariffs or quotas", "trade with subsidies", "trade with quotas"], correctAnswer: "trade without tariffs or quotas" },
+  { question: "What is trade liberalization?", options: ["increasing tariffs", "reducing barriers to trade", "limiting imports", "protecting local industries"], correctAnswer: "reducing barriers to trade" },
+  { question: "What are regional trade agreements?", options: ["agreements between firms", "agreements between countries in a region to trade freely", "agreements between banks", "agreements between workers"], correctAnswer: "agreements between countries in a region to trade freely" },
+  { question: "What is foreign direct investment (FDI)?", options: ["money saved by consumers", "investment by a company in another country", "money lent by banks", "government spending"], correctAnswer: "investment by a company in another country" },
+  { question: "What is a multinational corporation?", options: ["a local firm", "a company that operates in many countries", "a government office", "a small business"], correctAnswer: "a company that operates in many countries" },
+  { question: "What is economic development?", options: ["increase in unemployment", "improvement in living standards and income", "decrease in production", "increase in inflation"], correctAnswer: "improvement in living standards and income" },
+  { question: "What is sustainable development?", options: ["growth without caring for the environment", "growth that meets needs without harming the future", "growth with high inflation", "growth with high unemployment"], correctAnswer: "growth that meets needs without harming the future" },
+  { question: "What is poverty?", options: ["when people have a lot of money", "when people have little or no money", "when prices go down", "when firms make profit"], correctAnswer: "when people have little or no money" },
+  { question: "What is income inequality?", options: ["everyone earns the same", "some people earn much more than others", "prices are equal", "firms share profits equally"], correctAnswer: "some people earn much more than others" },
+  { question: "What is the Gini coefficient?", options: ["a measure of inflation", "a measure of income inequality", "a measure of unemployment", "a measure of productivity"], correctAnswer: "a measure of income inequality" },
+  { question: "What is the Human Development Index (HDI)?", options: ["a measure of inflation", "a measure of unemployment", "a measure of health, education, and income", "a measure of productivity"], correctAnswer: "a measure of health, education, and income" },
+  { question: "What is microfinance?", options: ["loans given to big companies", "small loans given to poor people or small businesses", "money lent by banks to governments", "money saved by consumers"], correctAnswer: "small loans given to poor people or small businesses" },
+  { question: "What are remittances?", options: ["money lent by banks", "money sent home by workers abroad", "money given by governments", "money saved by firms"], correctAnswer: "money sent home by workers abroad" },
+  { question: "What is the shadow economy?", options: ["legal businesses", "illegal or unreported economic activity", "government spending", "international trade"], correctAnswer: "illegal or unreported economic activity" },
+  { question: "What is the informal sector?", options: ["jobs in government offices", "jobs not officially registered or taxed", "jobs in banks", "jobs in multinational corporations"], correctAnswer: "jobs not officially registered or taxed" },
+  { question: "What is corruption?", options: ["fair trade between countries", "dishonest use of power for personal gain", "legal government spending", "fair competition"], correctAnswer: "dishonest use of power for personal gain" },
+  { question: "What is regulation?", options: ["free trade without rules", "government rules to control business activity", "firms setting prices freely", "consumers buying goods"], correctAnswer: "government rules to control business activity" },
+  { question: "What is privatization?", options: ["government taking over firms", "selling government-owned businesses to private owners", "firms giving money to government", "consumers saving money"], correctAnswer: "selling government-owned businesses to private owners" },
+  { question: "What is nationalization?", options: ["selling firms to private owners", "government taking control of private businesses", "firms buying other firms", "consumers buying goods"], correctAnswer: "government taking control of private businesses" },
+  { question: "What is the digital economy?", options: ["trade in physical goods only", "economic activity using digital technology", "farming and agriculture", "mining and construction"], correctAnswer: "economic activity using digital technology" },
+  { question: "What is cryptocurrency?", options: ["paper money", "coins made of gold", "digital money like Bitcoin", "government bonds"], correctAnswer: "digital money like Bitcoin" },
+  { question: "What is blockchain?", options: ["a type of bank", "a digital system for recording transactions securely", "a government office", "a multinational corporation"], correctAnswer: "a digital system for recording transactions securely" },
+  { question: "What is fintech?", options: ["farming technology", "financial services using technology", "factory machines", "government spending"], correctAnswer: "financial services using technology" },
+  { question: "What is the gig economy?", options: ["people working in factories", "people working in banks", "people working short-term jobs", "people working in farms"], correctAnswer: "people working short-term jobs" },
+  { question: "What is the sharing economy?", options: ["firms selling goods", "people sharing resources like cars or homes", "governments giving subsidies", "banks lending money"], correctAnswer: "people sharing resources like cars or homes" },
+  { question: "What is artificial intelligence in economics?", options: ["machines used in factories", "using AI to study and predict economic activity", "government spending on schools", "consumers saving money"], correctAnswer: "using AI to study and predict economic activity" },
+  { question: "What is the green economy?", options: ["economy based on farming", "economy focused on protecting the environment", "economy based on mining", "economy based on oil"], correctAnswer: "economy focused on protecting the environment" },
+  { question: "What is the circular economy?", options: ["economy based on exports", "economy where products are reused and recycled", "economy based on imports", "economy based on government spending"], correctAnswer: "economy where products are reused and recycled" },
+  { question: "What is behavioral economics?", options: ["study of machines in factories", "study of how psychology affects economic decisions", "study of government spending", "study of international trade"], correctAnswer: "study of how psychology affects economic decisions" },
+  { question: "What is consumer surplus?", options: ["extra benefit for sellers", "extra benefit when buyers pay less than expected", "total money in banks", "total wages of workers"], correctAnswer: "extra benefit when buyers pay less than expected" },
+  { question: "What is producer surplus?", options: ["extra benefit for buyers", "extra benefit when sellers get more than expected", "total government spending", "total imports"], correctAnswer: "extra benefit when sellers get more than expected" },
+  { question: "Choose the correct verb form:", options: ["She go to school every day.", "She going to school every day.", "She goes to school every day.", "She gone to school every day."], correctAnswer: "She goes to school every day." },
+  { question: "Choose the correct tense:", options: ["I was tired because I work all day.", "I was tired because I working all day.", "I was tired because I had worked all day.", "I was tired because I works all day."], correctAnswer: "I was tired because I had worked all day." },
+  { question: "Choose the correct article:", options: ["He bought a apple.", "He bought apple.", "He bought an apple.", "He bought the apple."], correctAnswer: "He bought an apple." },
+  { question: "Choose the correct preposition:", options: ["She is good in English.", "She is good at English.", "She is good on English.", "She is good with English."], correctAnswer: "She is good at English." },
+  { question: "Choose the correct form:", options: ["If it rains, we will stayed at home.", "If it rains, we stay at home.", "If it rains, we will stay at home.", "If it rains, we staying at home."], correctAnswer: "If it rains, we will stay at home." },
+  { question: "Choose the correct passive form:", options: ["The letter writes by John.", "The letter wrote by John.", "The letter was written by John.", "The letter is write by John."], correctAnswer: "The letter was written by John." },
+  { question: "Choose the correct comparative:", options: ["This book is more easy than that one.", "This book is easiest than that one.", "This book is easier than that one.", "This book is most easy than that one."], correctAnswer: "This book is easier than that one." },
+  { question: "Choose the correct modal:", options: ["You mustn’t to smoke here.", "You don’t must smoke here.", "You mustn’t smoke here.", "You must not to smoke here."], correctAnswer: "You mustn’t smoke here." },
+  { question: "Choose the correct reported speech:", options: ["He said, “I am tired.” → He said he is tired.", "He said he was tired.", "He said he tired.", "He said he has tired."], correctAnswer: "He said he was tired." },
+  { question: "Choose the correct relative pronoun:", options: ["This is the man which helped me.", "This is the man what helped me.", "This is the man who helped me.", "This is the man whom helped me."], correctAnswer: "This is the man who helped me." },
+  { question: "Choose the correct conditional:", options: ["If I knew her, I will speak to her.", "If I knew her, I speak to her.", "If I knew her, I would speak to her.", "If I knew her, I spoke to her."], correctAnswer: "If I knew her, I would speak to her." },
+  { question: "Choose the correct word order:", options: ["Always she is late.", "She always late is.", "She is always late.", "She late always is."], correctAnswer: "She is always late." },
+  { question: "Choose the correct question form:", options: ["Where you are going?", "Where going you are?", "Where are you going?", "Where you going are?"], correctAnswer: "Where are you going?" },
+  { question: "Choose the correct negative:", options: ["She don’t likes pizza.", "She doesn’t like pizza.", "She not likes pizza.", "She doesn’t likes pizza."], correctAnswer: "She doesn’t like pizza." },
+  { question: "Choose the correct future form:", options: ["I will to visit Paris next year.", "I am visit Paris next year.", "I will visit Paris next year.", "I visiting Paris next year."], correctAnswer: "I will visit Paris next year." },
+  { question: "Choose the correct pronoun:", options: ["Everyone must bring his books.", "Everyone must bring their books.", "Everyone must bring them books.", "Everyone must bring hers books."], correctAnswer: "Everyone must bring their books." },
+  { question: "Choose the correct tag question:", options: ["You are student, isn’t you?", "You are student, don’t you?", "You are a student, aren’t you?", "You are a student, isn’t it?"], correctAnswer: "You are a student, aren’t you?" },
+  { question: "Choose the correct passive:", options: ["The cake baked by Mary.", "The cake is bake by Mary.", "The cake was baked by Mary.", "The cake baking by Mary."], correctAnswer: "The cake was baked by Mary." }
+];
+
+// ---- State ----
+let index = 0;
+let selected = null;
+let correctCount = 0;
+let finished = false;
+const total = QUESTIONS.length;
+
+const LETTERS = ['A','B','C','D','E','F'];
+
+// ---- SVGs ----
+const checkSVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`;
+const crossSVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>`;
+const arrowSVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+const restartSVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>`;
+
+// ---- Render ----
+function render() {
+  const app = document.getElementById('app');
+  const footer = document.getElementById('footer');
+  footer.textContent = total + ' ta savol · bitta tanlovli test';
+
+  if (finished) {
+    renderResult(app);
+  } else {
+    renderQuestion(app);
+  }
+}
+
+function renderQuestion(app) {
+  const q = QUESTIONS[index];
+  const answered = selected !== null;
+  const isCorrect = selected === q.correctAnswer;
+  const pct = Math.round(((index + 1) / total) * 100);
+
+  const getState = (opt) => {
+    if (!answered) return 'idle';
+    if (opt === q.correctAnswer) return selected === opt ? 'correct' : 'reveal';
+    if (opt === selected) return 'wrong';
+    return 'muted';
+  };
+
+  let optionsHTML = q.options.map((opt, i) => {
+    const state = getState(opt);
+    let iconHTML = '';
+    if (state === 'correct' || state === 'reveal') {
+      iconHTML = `<span class="icon-wrap icon-correct">${checkSVG}</span>`;
+    } else if (state === 'wrong') {
+      iconHTML = `<span class="icon-wrap icon-wrong">${crossSVG}</span>`;
+    }
+    return `<button class="option-btn ${state !== 'idle' ? state : ''}" 
+      ${answered ? 'disabled' : ''} 
+      onclick="handleSelect(${i})"
+      data-index="${i}">
+      <span class="badge">${LETTERS[i]}</span>
+      <span class="badge-text">${escapeHtml(opt)}</span>
+      ${iconHTML}
+    </button>`;
+  }).join('');
+
+  let feedbackHTML = '';
+  if (answered) {
+    const bannerClass = isCorrect ? 'ok' : 'err';
+    const bannerIcon = isCorrect
+      ? `<span class="icon-wrap icon-correct">${checkSVG}</span>`
+      : `<span class="icon-wrap icon-wrong">${crossSVG}</span>`;
+    const bannerText = isCorrect ? "To'g'ri javob!" : "Noto'g'ri javob!";
+    const btnText = (index + 1 === total) ? "Natijani ko'rish" : "Keyingi savol";
+    feedbackHTML = `
+      <div class="feedback-row anim-fadeup">
+        <div class="feedback-banner ${bannerClass}">
+          ${bannerIcon}
+          <span>${bannerText}</span>
+        </div>
+        <button class="next-btn" onclick="handleNext()">
+          ${btnText} ${arrowSVG}
+        </button>
+      </div>`;
+  }
+
+  app.innerHTML = `
+    <div class="anim-fadeup">
+      <div class="progress-header">
+        <span class="progress-label">Savol ${index + 1} / ${total}</span>
+        <span class="progress-pct">${pct}%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width:${pct}%"></div>
+      </div>
+      <h2 class="question font-display">${escapeHtml(q.question)}</h2>
+      <div class="options">${optionsHTML}</div>
+      ${feedbackHTML}
+    </div>`;
+}
+
+function renderResult(app) {
+  const wrong = total - correctCount;
+  const pct = Math.round((correctCount / total) * 100);
+
+  let verdict, gradientStops;
+  if (pct >= 85) {
+    verdict = "A'lo natija!";
+    gradientStops = ['#34d399','#22d3ee'];
+  } else if (pct >= 70) {
+    verdict = "Yaxshi natija!";
+    gradientStops = ['#2dd4bf','#22d3ee'];
+  } else if (pct >= 50) {
+    verdict = "Qoniqarli";
+    gradientStops = ['#fbbf24','#f97316'];
+  } else {
+    verdict = "Mashq qilish kerak";
+    gradientStops = ['#fb7185','#ec4899'];
+  }
+
+  const r = 70, c = 2 * Math.PI * r;
+  const dash = (pct / 100) * c;
+
+  app.innerHTML = `
+    <div class="result">
+      <p class="result-label">Test yakunlandi</p>
+      <h2 class="result-verdict font-display">${verdict}</h2>
+      <div class="donut-wrap">
+        <svg width="180" height="180" viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="${r}" fill="none" stroke="rgba(148,163,184,.18)" stroke-width="14"/>
+          <circle cx="90" cy="90" r="${r}" fill="none" stroke="url(#grad)" stroke-width="14"
+            stroke-linecap="round"
+            stroke-dasharray="${dash} ${c}"
+            style="transition:stroke-dasharray 1s cubic-bezier(.22,1,.36,1)"/>
+          <defs>
+            <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${gradientStops[0]}"/>
+              <stop offset="100%" stop-color="${gradientStops[1]}"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="donut-center">
+          <div>
+            <div class="donut-pct font-display">${pct}%</div>
+            <div class="donut-sub">natija</div>
+          </div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat-card emerald">
+          <div class="stat-val font-display">${correctCount}</div>
+          <div class="stat-label">To'g'ri</div>
+        </div>
+        <div class="stat-card rose">
+          <div class="stat-val font-display">${wrong}</div>
+          <div class="stat-label">Noto'g'ri</div>
+        </div>
+        <div class="stat-card slate">
+          <div class="stat-val font-display">${total}</div>
+          <div class="stat-label">Jami</div>
+        </div>
+      </div>
+      <button class="restart-btn font-display" onclick="handleRestart()">
+        ${restartSVG} Qayta boshlash
+      </button>
+    </div>`;
+}
+
+// ---- Handlers ----
+function handleSelect(optIndex) {
+  if (selected !== null) return;
+  const q = QUESTIONS[index];
+  selected = q.options[optIndex];
+  if (selected === q.correctAnswer) correctCount++;
+  render();
+}
+
+function handleNext() {
+  if (index + 1 >= total) {
+    finished = true;
+  } else {
+    index++;
+    selected = null;
+  }
+  render();
+}
+
+function handleRestart() {
+  index = 0;
+  selected = null;
+  correctCount = 0;
+  finished = false;
+  render();
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ---- Init ----
+render();
+</script>
+</body>
+</html>
